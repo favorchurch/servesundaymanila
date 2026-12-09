@@ -657,7 +657,7 @@ function render(){
  </article>`).join(""):'<div class="empty" style="grid-column:1/-1">No matching activities. Try changing your filters.</div>';
 }
 function row(a,b){return `<div class="detailrow"><span>${esc(a)}</span><strong>${esc(b)}</strong></div>`}
-function mapsUrl(x){return x.lat?("https://maps.google.com/?q="+x.lat+","+x.lng):(“https://www.google.com/maps/search/”+encodeURIComponent(x.org+" "+x.cluster+" Metro Manila"));}
+function mapsUrl(x){return x.lat?("https://maps.google.com/?q="+x.lat+","+x.lng):(”https://www.google.com/maps/search/”+encodeURIComponent(x.org+" "+x.cluster+" Metro Manila"));}
 function openDetails(id){
  selected=id;const x=getCurrent();
  $("detailContent").innerHTML=`
