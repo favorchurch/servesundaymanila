@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Serve Sunday 2027 | Favor Church Manila</title>
+<meta name="description" content="Serve Sunday 2027 — Sunday, February 28, 2027. One church serving neighbors all across Metro Manila. Find an activity, choose a cluster, and sign up to serve."/>
+<style>
+:root{--green:#075eea;--green2:#034bc5;--mint:#e9f1ff;--blue:#e9f1ff;--ink:#171717;--muted:#626262;--line:#dedede;--bg:#f7f6f3;--white:#fff;--gold:#ff4b2b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);line-height:1.5}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.shell{max-width:1120px;margin:28px auto;padding:0 18px 48px}
+.hero{background:linear-gradient(120deg,#153d34,#28644f);color:white;border-radius:22px;padding:34px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff28;border-radius:50%;right:-55px;top:-100px;box-shadow:0 0 0 35px #ffffff0c,0 0 0 70px #ffffff08}
+.eyebrow{font-size:11px;letter-spacing:.13em;font-weight:800;text-transform:uppercase;color:#c8e2d3}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:14px 0 12px;max-width:620px}
+.hero p{color:#e0eee6;max-width:600px;margin:0}
+.hero-foot{margin-top:25px;font-size:12px;color:#d3e5da}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:18px;box-shadow:0 8px 28px #183a2510}
+h2{font-size:23px;margin:0 0 5px}h3{font-size:17px;margin:0}.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.pathways{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.path-card{border:1.5px solid var(--line);border-radius:15px;padding:16px;text-align:left;background:white;transition:.18s}
+.path-card.active{border-color:var(--green2);background:#f0f7f2;box-shadow:0 0 0 3px #236b5412}
+.path-icon{width:42px;height:42px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:22px;margin-bottom:10px}
+.path-card p{font-size:13px;color:var(--muted);margin:5px 0 10px}.tag{display:inline-block;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:700;background:var(--mint);color:var(--green2)}
+.tag.blue{background:var(--blue);color:#345d91}
+.toolbar{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin:18px 0}
+.field label{display:block;font-size:12px;font-weight:750;margin-bottom:6px;color:#44534c}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:white;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #236b5418}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.count{font-size:12px;color:var(--muted);font-weight:650}
+.results-head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.opportunity{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:9px}
+.opportunity h3{line-height:1.25}.org{font-size:13px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:7px;font-size:12px;color:#53645b}
+.meta span{background:#f3f6f4;border-radius:7px;padding:5px 8px}
+.description{font-size:13px;color:#526159;min-height:40px}
+.slots{font-size:11px;color:var(--muted)}
+.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--green);color:white;font-weight:750}
+.btn:hover{background:var(--green2)}.btn.secondary{background:#edf2ee;color:var(--green)}.btn.ghost{background:transparent;color:var(--green);padding:7px 0}
+.btn.full{width:100%}.btn:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}
+.detailbox{background:#f5f8f6;border:1px solid var(--line);border-radius:13px;padding:15px;margin:15px 0}
+.detailrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:13px}.detailrow span:first-child{color:var(--muted)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:16px 0}
+.formgrid .wide{grid-column:1/-1}
+.notice{padding:12px 14px;border-radius:11px;background:#fff8e9;color:#76591f;font-size:12px;margin-top:12px}
+.success{text-align:center;padding:28px 12px}.success-icon{font-size:48px;color:#25845c}
+.summary-card{border:1px solid var(--line);border-radius:13px;padding:15px;margin:12px 0}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+.empty{text-align:center;color:var(--muted);padding:35px 12px;border:1px dashed var(--line);border-radius:13px}
+@media(max-width:700px){.shell{margin:12px auto}.hero{padding:25px 22px}.panel{padding:17px}.toolbar,.filters,.cards,.formgrid{grid-template-columns:1fr}.pathways{gap:9px}.path-card{padding:12px}.formgrid .wide{grid-column:auto}}
+
+/* Serve Sunday brand system: cobalt blue, orange-red, black and warm cream */
+:root{
+  --green:#075eea;
+  --green2:#034bc5;
+  --mint:#e9f1ff;
+  --blue:#e9f1ff;
+  --ink:#171717;
+  --muted:#626262;
+  --line:#dedbd5;
+  --bg:#f7f4ed;
+  --white:#fffdf8;
+  --gold:#ff4b2b;
+}
+body{background:var(--bg);color:var(--ink)}
+.panel,.path-card,.opportunity,.summary-card{background:var(--white);border-color:var(--line)}
+.path-card.active{border-color:#075eea;background:#edf3ff;box-shadow:0 0 0 3px #075eea20}
+.path-icon{background:#e9f1ff;color:#075eea}
+.tag{background:#e9f1ff;color:#034bc5}
+.tag.blue{background:#ffe7df;color:#c9361e}
+.field label{color:#292929}
+input,select,textarea{background:#fffdf8;border-color:#d8d5cf;color:#171717}
+input:focus,select:focus,textarea:focus{border-color:#075eea;box-shadow:0 0 0 3px #075eea20}
+.btn{background:#075eea;color:#fff}
+.btn:hover{background:#034bc5}
+.btn.secondary{background:#ff4b2b;color:#fff}
+.btn.secondary:hover{background:#dc351e}
+.btn.ghost{color:#075eea}
+.meta{color:#444}
+.meta span{background:#f0eee9;color:#292929}
+.detailbox{background:#f4f1ea;border-color:#dedbd5}
+.notice{background:#fff0e8;color:#702716;border-left:3px solid #ff4b2b}
+.success-icon{color:#075eea}
+.empty{border-color:#c8c4bc}
+.count,.org,.description,.slots,.sub{color:#626262}
+.results-head h3,h2,h3{color:#171717}
+.recap-panel{background:#171717;color:#fff}
+.recap-panel h2{color:#fff}
+.video-placeholder{background:linear-gradient(135deg,#171717,#343434);border-color:#5a5a5a}
+.play{background:#ff4b2b}
+.info-panel .eyebrow{color:#ff4b2b}
+.info-panel details{border-color:#dedbd5}
+.hero-actions .btn{background:#ff4b2b}
+.hero-actions .btn:hover{background:#dc351e}
+.hero-actions .btn.secondary{background:#171717;color:#fff}
+.hero-actions .btn.secondary:hover{background:#333}
+
+/* Full-page Serve Sunday brand treatment */
+:root{
+  --brand-blue:#075eea;
+  --brand-orange:#ff4b2b;
+  --brand-black:#171717;
+  --brand-cream:#f5f0e9;
+  --brand-cream2:#ebe4d9;
+  --ink:#171717;
+  --muted:#5d5a56;
+  --line:#c9c2b8;
+  --bg:#f5f0e9;
+  --white:#fffaf2;
+  --green:#075eea;
+  --green2:#034bc5;
+  --mint:#e6efff;
+  --blue:#e6efff;
+}
+body{
+  background:var(--brand-cream);
+  background-image:
+    radial-gradient(circle at 4% 20%,#ff4b2b18 0 90px,transparent 92px),
+    radial-gradient(circle at 96% 54%,#075eea16 0 130px,transparent 132px);
+  color:var(--brand-black);
+}
+.shell{max-width:1120px}
+.panel{
+  background:var(--brand-cream);
+  border:2px solid var(--brand-black);
+  box-shadow:7px 7px 0 var(--brand-black);
+}
+#browse{
+  background:var(--brand-blue);
+  color:#fff;
+  border-color:var(--brand-black);
+  box-shadow:7px 7px 0 var(--brand-black);
+}
+#browse h2,#browse h3,#browse .sub,#browse .count{color:#fff}
+#browse .sub{opacity:.88}
+#browse .path-card{
+  background:var(--brand-cream);
+  color:var(--brand-black);
+  border:2px solid var(--brand-black);
+  box-shadow:3px 3px 0 var(--brand-black);
+}
+#browse .path-card.active{
+  background:#fffaf2;
+  border-color:var(--brand-orange);
+  box-shadow:3px 3px 0 var(--brand-orange);
+}
+#browse .path-card p{color:#55514c}
+#browse .tag{background:var(--brand-orange);color:#fff}
+#browse .tag.blue{background:var(--brand-black);color:var(--brand-cream)}
+#browse input,#browse select{
+  background:var(--brand-cream);
+  border:2px solid var(--brand-black);
+  color:var(--brand-black);
+}
+#browse .opportunity{
+  background:var(--brand-cream);
+  border:2px solid var(--brand-black);
+  color:var(--brand-black);
+  box-shadow:4px 4px 0 var(--brand-black);
+}
+#browse .opportunity:nth-child(3n+2){background:#fffaf2}
+#browse .opportunity:nth-child(3n){background:var(--brand-cream2)}
+#browse .opportunity .org,#browse .opportunity .description,
+#browse .opportunity .slots{color:#514d48}
+#browse .meta span{background:#ded7cc;color:var(--brand-black)}
+#browse .btn{background:var(--brand-orange);color:#fff;border:2px solid var(--brand-black);box-shadow:2px 2px 0 var(--brand-black)}
+#browse .btn:hover{background:#e63d20}
+#browse .empty{border-color:#fff;color:#fff}
+#details{
+  background:var(--brand-cream);
+  border-color:var(--brand-black);
+}
+#details .detailbox{background:#e8e1d7;border:1px solid #bdb4a8}
+#details input,#details textarea{background:#fffaf2;border:1.5px solid var(--brand-black)}
+#details .tag{background:var(--brand-orange);color:white}
+#details .btn:not(.ghost){background:var(--brand-blue);border:2px solid var(--brand-black);box-shadow:3px 3px 0 var(--brand-black)}
+#details .notice{background:#171717;color:#fff0e4;border-left:5px solid var(--brand-orange)}
+#confirmation{
+  background:var(--brand-black);
+  color:var(--brand-cream);
+  border-color:var(--brand-orange);
+  box-shadow:7px 7px 0 var(--brand-orange);
+}
+#confirmation h2,#confirmation h3,#confirmation strong{color:var(--brand-cream)}
+#confirmation .sub,#confirmation .detailrow span:first-child{color:#d2c9bd}
+#confirmation .detailbox{background:#292725;border:1px solid #5d554e;color:var(--brand-cream)}
+#confirmation .detailrow{border-color:#5d554e}
+#confirmation .btn{background:var(--brand-orange);color:white;border:2px solid var(--brand-cream)}
+#confirmation .notice{background:#075eea;color:white}
+#success{
+  background:var(--brand-blue);
+  color:white;
+  border-color:var(--brand-black);
+  box-shadow:7px 7px 0 var(--brand-black);
+}
+#success h2,#success h3,#success .sub{color:white}
+#success .success-icon{color:var(--brand-cream)}
+#success .summary-card{background:var(--brand-cream);color:var(--brand-black);border:2px solid var(--brand-black)}
+#success .summary-card .org{color:#514d48}
+#success .btn{background:var(--brand-orange);border:2px solid var(--brand-black)}
+#success .btn.secondary{background:var(--brand-cream);color:var(--brand-black)}
+#myRegistrations{
+  background:var(--brand-orange);
+  color:#fff;
+  border-color:var(--brand-black);
+  box-shadow:7px 7px 0 var(--brand-black);
+}
+#myRegistrations h2,#myRegistrations .sub{color:#fff}
+#myRegistrations .summary-card{background:var(--brand-cream);color:var(--brand-black);border:2px solid var(--brand-black)}
+#myRegistrations .summary-card .org{color:#514d48}
+#myRegistrations .tag{background:var(--brand-blue);color:white}
+#myRegistrations .btn.ghost{color:white}
+.recap-panel{border:2px solid var(--brand-black);box-shadow:5px 5px 0 var(--brand-orange)}
+.info-panel{
+  background:var(--brand-cream2);
+  color:var(--brand-black);
+  border-color:var(--brand-black);
+}
+.info-panel:nth-of-type(even){background:var(--brand-black);color:var(--brand-cream)}
+.info-panel:nth-of-type(even) h2,.info-panel:nth-of-type(even) summary{color:var(--brand-cream)}
+.info-panel:nth-of-type(even) .sub,.info-panel:nth-of-type(even) details p{color:#d4ccc1}
+.info-panel details{border-color:#aaa196}
+.info-panel .eyebrow{color:var(--brand-orange)}
+.info-panel .btn{background:var(--brand-blue);border:2px solid var(--brand-black)}
+.footer{
+  background:var(--brand-black);
+  color:var(--brand-cream);
+  border-radius:14px;
+  margin-top:22px;
+  padding:24px;
+  border-bottom:7px solid var(--brand-orange);
+}
+.btn{transition:transform .15s ease,box-shadow .15s ease}
+.btn:active{transform:translate(2px,2px);box-shadow:none}
+@media(max-width:700px){
+  .panel{box-shadow:4px 4px 0 var(--brand-black)}
+  #confirmation,#success,#myRegistrations{box-shadow:4px 4px 0 var(--brand-black)}
+}
+
+/* UX revision: choose pathway first, full-screen campaign hero, and cluster map */
+.shell{max-width:none;margin:0;padding:0 0 48px}
+.shell-inner{max-width:1120px;margin:22px auto;padding:0 18px}
+.full-hero{position:relative;isolation:isolate;min-height:100svh;width:100%;overflow:hidden;display:flex;align-items:stretch;background:#075eea;color:#f5f0e9}
+.hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,94,234,.94) 0%,rgba(7,94,234,.83) 48%,rgba(7,94,234,.38) 100%),linear-gradient(0deg,rgba(23,23,23,.35),transparent 50%);z-index:-1}
+.hero-inner{width:min(1180px,100%);margin:auto;padding:clamp(24px,5vw,68px);min-height:100svh;display:flex;flex-direction:column;justify-content:space-between}
+.hero-topline{display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:11px;font-weight:900;letter-spacing:.14em}
+.hero-mark{font-size:clamp(18px,2.6vw,30px);font-weight:1000;line-height:.8;letter-spacing:-.06em;color:#f5f0e9}
+.hero-copy{max-width:720px;padding:42px 0}
+.hero-copy .eyebrow{color:#f5f0e9;font-size:12px}
+.hero-copy h1{font-size:clamp(42px,7.5vw,94px);letter-spacing:-.055em;line-height:.94;margin:16px 0 24px;color:#f5f0e9}
+.hero-copy p{max-width:670px;font-size:clamp(14px,1.35vw,17px);color:#fffaf2;margin:0 0 12px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.hero-actions .btn{background:#ff4b2b;color:white;border:2px solid #171717;text-decoration:none;box-shadow:4px 4px 0 #171717}
+.hero-actions .btn.secondary{background:#171717;color:#f5f0e9}
+.hero-actions .text-link{color:#fffaf2;font-weight:800}
+.hero-bottomline{font-size:11px;font-weight:900;letter-spacing:.16em;color:#f5f0e9}
+.recap-panel{max-width:1120px;margin:28px auto;padding:26px}
+main#activity-directory{max-width:1120px;margin:28px auto;padding:clamp(18px,3vw,34px)}
+.directory-heading{max-width:700px}
+.pathways{margin:24px 0 4px}
+.path-card{background:#f5f0e9;border:2px solid #171717;box-shadow:4px 4px 0 #171717;padding:22px}
+.path-card h3{font-size:20px}
+.path-card.active{border-color:#ff4b2b;background:#fffaf2;box-shadow:4px 4px 0 #ff4b2b}
+.path-card .path-icon{background:#075eea;color:#f5f0e9}
+.cluster-map-panel{margin:28px 0 10px;padding:24px;border:2px solid #171717;border-radius:18px;background:#f5f0e9;box-shadow:5px 5px 0 #171717}
+.map-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.map-heading .eyebrow{color:#ff4b2b}
+.map-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);gap:22px;margin-top:18px}
+.schematic-map{background:#075eea;border:2px solid #171717;border-radius:16px;padding:10px;overflow:hidden}
+.schematic-map svg{display:block;width:100%;height:auto;min-height:280px}
+.map-zone{fill:#f5f0e9;fill-opacity:.15;stroke:#f5f0e9;stroke-opacity:.42;stroke-width:2;stroke-dasharray:5 6}
+.map-river{fill:none;stroke:#f5f0e9;stroke-width:19;stroke-linecap:round;opacity:.3}
+.map-road{fill:none;stroke:#ff4b2b;stroke-width:7;stroke-linecap:round;opacity:.9}
+.map-pin{cursor:pointer;outline:none}
+.map-pin circle{fill:#ff4b2b;stroke:#171717;stroke-width:4;transition:transform .15s}
+.map-pin text{fill:#fffaf2;font-weight:950;font-size:15px;text-anchor:middle;pointer-events:none}
+.map-pin .pin-label{font-size:11px;paint-order:stroke;stroke:#075eea;stroke-width:4px;stroke-linejoin:round}
+.map-pin:hover circle,.map-pin:focus circle{fill:#171717;stroke:#f5f0e9;transform:scale(1.12)}
+.central-pin circle{fill:#171717;stroke:#f5f0e9}
+.map-side{background:#171717;color:#f5f0e9;border-radius:15px;padding:20px}
+.map-side h3{font-size:20px;color:#f5f0e9}
+.map-side p{color:#d7d0c7;font-size:13px}
+.cluster-list{display:grid;gap:8px;margin-top:14px}
+.cluster-list button{display:grid;grid-template-columns:12px 1fr auto;align-items:center;gap:8px;text-align:left;background:#f5f0e9;color:#171717;border:1px solid #171717;border-radius:9px;padding:10px;font-weight:800}
+.cluster-list button small{grid-column:2;color:#6b655e;font-size:10px;font-weight:600}
+.cluster-list button b{grid-column:3;grid-row:1/3}
+.cluster-dot{width:10px;height:10px;border-radius:50%;background:#075eea;grid-row:1/3}
+.cluster-dot.orange{background:#ff4b2b}.cluster-dot.black{background:#171717}.cluster-dot.cream{background:#d8cfc2}
+#opportunityResults{margin-top:28px}
+#opportunityResults .results-head h3{color:#171717}
+#opportunityResults .opportunity{border:2px solid #171717;box-shadow:3px 3px 0 #171717;background:#fffaf2}
+#opportunityResults .btn{background:#ff4b2b;border:2px solid #171717;box-shadow:2px 2px 0 #171717}
+#sundayFilters,#prepFilters{padding:18px;background:#e9e1d7;border:1px solid #c9c2b8;border-radius:14px;margin-top:18px}
+#prepFilters .eyebrow{color:#ff4b2b}
+#prepFilters .toolbar{margin-bottom:0}
+.footer{max-width:1120px;margin:28px auto}
+@media(max-width:760px){
+ .shell{padding-bottom:28px}
+ .full-hero,.hero-inner{min-height:100svh}
+ .hero-art{object-position:58% center}
+ .hero-shade{background:linear-gradient(180deg,rgba(7,94,234,.7),rgba(7,94,234,.96) 38%,rgba(7,94,234,.93))}
+ .hero-inner{padding:24px 22px}
+ .hero-copy{padding:30px 0}
+ .hero-copy h1{font-size:clamp(42px,12vw,66px)}
+ .hero-topline{font-size:9px}
+ .hero-actions{flex-direction:column;align-items:stretch}
+ .hero-actions .btn,.hero-actions .text-link{width:100%;text-align:center}
+ .map-heading{flex-direction:column}
+ .map-layout{grid-template-columns:1fr}
+ .schematic-map svg{min-height:210px}
+ .cluster-map-panel{padding:14px}
+ .shell-inner{padding:0 12px}
+ main#activity-directory{margin:18px 12px}
+ .footer{margin:18px 12px}
+}
+/* Layout refinement: immersive viewport hero, then a clear choose-first journey */
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+.shell{max-width:none;width:100%;margin:0;padding:0 0 48px}
+.full-hero{
+  width:100%;min-height:100vh;min-height:100svh;height:auto;
+  position:relative;isolation:isolate;display:flex;flex-direction:column;
+  justify-content:space-between;overflow:hidden;border-radius:0;
+  padding:clamp(24px,4.5vw,68px) clamp(20px,6vw,92px);
+}
+.hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,94,234,.18),rgba(7,94,234,.03) 60%),linear-gradient(0deg,rgba(23,23,23,.3),transparent 50%);z-index:-1}
+.hero-inner{width:100%;min-height:calc(100svh - 2*clamp(24px,4.5vw,68px));display:flex;flex-direction:column;justify-content:space-between;gap:34px}
+.hero-topline{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;color:#fffaf2;font-weight:900;letter-spacing:.1em;font-size:12px}
+.hero-mark{font-size:clamp(18px,2vw,30px);line-height:.85;font-weight:1000;letter-spacing:-.04em}
+.hero-copy{max-width:760px;padding:clamp(20px,3vw,38px);background:rgba(7,94,234,.82);backdrop-filter:blur(3px);border:2px solid #171717;box-shadow:8px 8px 0 #171717}
+.hero-copy h1{font-size:clamp(42px,7.2vw,92px);line-height:.94;letter-spacing:-.04em;margin:14px 0 20px;color:#fffaf2}
+.hero-copy p{font-size:clamp(14px,1.2vw,17px);max-width:680px;color:#fffaf2}
+.hero-copy .eyebrow{color:#ffdfd4}
+.hero-bottomline{color:#fffaf2;font-size:11px;font-weight:900;letter-spacing:.16em}
+.recap-panel,.partner-stories,main#activity-directory,.shell>section.panel:not(.full-hero),.footer{
+  width:min(1120px,calc(100% - 36px));margin-left:auto;margin-right:auto
+}
+.recap-panel{margin-top:28px}
+.partner-stories{margin-top:34px;padding:clamp(20px,3vw,34px);background:#171717;color:#f5f0e9;border:2px solid #171717;box-shadow:7px 7px 0 #ff4b2b;border-radius:20px}
+.stories-intro{max-width:700px;margin-bottom:22px}
+.stories-intro .eyebrow{color:#ff765d}
+.stories-intro h2{color:#f5f0e9;font-size:clamp(26px,3vw,38px)}
+.stories-intro p{color:#ded6cc}
+.approval-note{display:inline-block;margin-top:8px;padding:8px 11px;border-left:4px solid #ff4b2b;background:#292725;color:#d8d0c6;font-size:11px}
+.story-collage{display:grid;grid-template-columns:1.25fr .85fr 1fr;grid-template-rows:220px 220px;gap:12px}
+.story-photo{position:relative;min-height:180px;margin:0;overflow:hidden;border:2px solid #f5f0e9;border-radius:13px;background:#333}
+.story-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82)}
+.story-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,15,15,.9),transparent 72%)}
+.story-photo figcaption{position:absolute;z-index:1;bottom:0;left:0;right:0;padding:17px;color:#fffaf2;display:flex;flex-direction:column;gap:4px}
+.story-photo figcaption span{font-size:10px;font-weight:900;letter-spacing:.14em;color:#ff9a82}
+.story-photo figcaption strong{font-size:17px;line-height:1.15}
+.story-photo figcaption p{font-size:11px;color:#e9e1d7;margin:0}
+.photo-large{grid-row:span 2}
+.photo-tall{grid-row:span 2}
+.photo-wide{grid-column:span 1}
+main#activity-directory{margin-top:38px}
+#activity-directory .directory-heading{max-width:740px}
+#activity-directory .pathways{margin-top:22px}
+#activity-directory .path-card{min-height:180px;display:flex;flex-direction:column;align-items:flex-start}
+#activity-directory .path-card p{flex:1}
+#clusterMapPanel{margin-top:26px}
+#clusterMapPanel .map-pin:hover circle,#clusterMapPanel .map-pin:focus circle{fill:#171717;stroke:#ff4b2b;stroke-width:6}
+#clusterMapPanel .map-side{background:#171717;color:#f5f0e9;border-radius:14px;padding:16px}
+#clusterMapPanel .map-side h3{color:#f5f0e9}
+#clusterMapPanel .map-side p{color:#d8d0c6;font-size:13px}
+#clusterMapPanel .cluster-list button{background:#f5f0e9;color:#171717;border:1px solid #171717}
+#clusterMapPanel .cluster-list button small{color:#5d5a56}
+.footer{margin-top:30px}
+@media(max-width:700px){
+ .full-hero{padding:18px;min-height:100vh;min-height:100svh}
+ .hero-inner{min-height:calc(100svh - 36px);gap:24px}
+ .hero-topline{font-size:10px}
+ .hero-copy{padding:20px 17px;box-shadow:5px 5px 0 #171717}
+ .hero-copy h1{font-size:clamp(38px,11vw,58px)}
+ .hero-copy p{font-size:13px;margin:9px 0}
+ .hero-actions{display:flex;flex-direction:column;align-items:stretch}
+ .hero-actions .btn,.hero-actions .text-link{width:100%;text-align:center}
+ .story-collage{grid-template-columns:1fr 1fr;grid-template-rows:220px 200px 200px}
+ .photo-large{grid-row:span 2}
+ .photo-tall{grid-row:span 1}
+ .photo-wide{grid-column:span 2}
+ .story-photo figcaption{padding:12px}
+ .story-photo figcaption strong{font-size:15px}
+ .story-photo figcaption p{font-size:10px}
+ .map-layout{grid-template-columns:1fr}
+}
+
+
+/* Hero artwork is intentionally unobstructed; campaign intro is a separate section */
+.full-hero{height:100vh;height:100svh;min-height:0;padding:0;margin:0;border:0;border-radius:0;display:block;overflow:hidden;background:#075eea}
+.full-hero .hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+.full-hero .hero-shade,.full-hero .hero-inner{display:none!important}
+.neighbor-intro{width:min(1120px,calc(100% - 36px));margin:34px auto 0;padding:clamp(24px,5vw,58px);background:#075eea;color:#f5f0e9;border:2px solid #171717;border-radius:20px;box-shadow:8px 8px 0 #171717;position:relative;overflow:hidden}
+.neighbor-date{display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;background:#ff4b2b;color:#fff;font-size:clamp(11px,1.3vw,14px);font-weight:900;letter-spacing:.08em;border:2px solid #171717}
+.neighbor-content{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;margin-top:28px}
+.neighbor-kicker{grid-column:1/-1;font-size:11px;letter-spacing:.15em;font-weight:900;color:#ffe2d8}
+.neighbor-content h1{font-size:clamp(38px,6vw,72px);line-height:.92;letter-spacing:-.045em;margin:0;color:#fffaf2;grid-column:1}
+.neighbor-copy{grid-column:2;grid-row:2/4;align-self:center}
+.neighbor-copy p{color:#fffaf2;font-size:15px}
+.neighbor-content .hero-actions{grid-column:1/-1;margin-top:18px}
+.neighbor-content .hero-actions .btn{background:#ff4b2b;border:2px solid #171717;box-shadow:3px 3px 0 #171717;color:#fff}
+.neighbor-content .hero-actions .btn.secondary{background:#171717}
+.neighbor-content .hero-actions .text-link{color:#fffaf2}
+.partner-photo{height:172px;overflow:hidden;margin:-18px -18px 14px;border-bottom:2px solid #171717;background:#ddd}
+.partner-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.opportunity:hover .partner-photo img{transform:scale(1.04)}
+.detail-photo{height:220px;overflow:hidden;border:2px solid #171717;border-radius:12px;margin:14px 0}
+.detail-photo img{width:100%;height:100%;object-fit:cover}
+.opportunity{overflow:hidden}
+@media(max-width:700px){
+ .full-hero{height:100svh;min-height:100svh}
+ .neighbor-intro{margin-top:18px;padding:22px}
+ .neighbor-content{display:flex;flex-direction:column;gap:14px;margin-top:20px}
+ .neighbor-content h1{font-size:clamp(42px,12vw,60px)}
+ .neighbor-copy p{font-size:14px}
+ .partner-photo{height:150px;margin:-14px -14px 12px}
+ .detail-photo{height:180px}
+}
+
+
+.photo-placeholder-label{position:absolute;left:10px;top:10px;z-index:2;background:#fffaf2;color:#171717;border:1px solid #171717;border-radius:999px;padding:5px 8px;font-size:9px;font-weight:900;letter-spacing:.08em}
+.partner-photo,.detail-photo{position:relative}
+
+/* Location imagery: real partner/location photos where available; branded tile for the rest */
+.partner-photo{height:214px;margin:-18px -18px 12px;position:relative;overflow:hidden;background:#d8d0c6;border-bottom:2px solid #171717}
+.partner-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.photo-mono{width:100%;height:100%;display:grid;place-items:center;background:#075eea;background-image:radial-gradient(circle at 78% 18%,#ff4b2b33 0 70px,transparent 72px),radial-gradient(circle at 12% 85%,#f5f0e91f 0 90px,transparent 92px);color:#f5f0e9;font-weight:1000;font-size:46px;letter-spacing:.02em}
+.photo-mono.tall{font-size:64px}
+@media(max-width:700px){.partner-photo{height:178px;margin:-14px -14px 12px}}
+
+.faq-contact{margin-top:22px;padding:16px;background:#ff4b2b;color:#fffaf2;border:2px solid #171717;border-radius:10px;font-weight:700}
+.faq-contact a{color:#fffaf2;text-decoration:underline}
+#faqs details{padding:14px 0}
+#faqs details summary{cursor:pointer;font-weight:800}
+#faqs details p{line-height:1.65}
+#faqs a{font-weight:700}
+
+/* Final build: typographic hero artwork placeholder (swap for approved campaign art) */
+.hero-artwork{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#075eea;background-image:radial-gradient(circle at 18% 22%,#ff4b2b2b 0 120px,transparent 124px),radial-gradient(circle at 82% 72%,#f5f0e91f 0 170px,transparent 174px);padding:24px;text-align:center}
+.hero-artwork .art-mark{font-weight:1000;font-size:clamp(48px,11vw,150px);line-height:.86;letter-spacing:-.05em;color:#f5f0e9;text-transform:uppercase}
+.hero-artwork .art-mark em{display:block;font-style:normal;color:#ff4b2b;-webkit-text-stroke:2px #f5f0e9}
+.hero-artwork .art-date{display:inline-block;margin-top:8px;padding:10px 16px;background:#ff4b2b;border:2px solid #171717;color:#fff;font-weight:900;letter-spacing:.1em;font-size:clamp(11px,1.6vw,15px)}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<section aria-label="Serve Sunday campaign artwork" class="full-hero" id="top">
+<!-- TODO: replace this typographic placeholder with the approved Serve Sunday 2027 campaign artwork (same img.hero-art slot as the prototype). -->
+<div aria-label="Serve Sunday 2027" class="hero-artwork" role="img">
+  <div class="art-mark">Serve<em>Sunday</em></div>
+  <div class="art-date">02 . 28 . 2027 — ALL ACROSS METRO MANILA</div>
+</div>
+</section>
+<section class="neighbor-intro shell-inner" id="about-serve-sunday">
+<div class="neighbor-date">FEBRUARY 28, 2027 <span>·</span> ALL ACROSS METRO MANILA</div>
+<div class="neighbor-content">
+<div class="neighbor-kicker">ONE CHURCH · MANY COMMUNITIES · ONE MISSION</div>
+<h1>Let’s serve<br/>our neighbors.</h1>
+<div class="neighbor-copy">
+<p>Serve Sunday is a day when we head out as a church to serve our neighbors across Metro Manila and nearby communities.</p>
+<p>We partner with local schools and organizations to help meet the needs they see every day. Together, we get to show God’s love in practical ways.</p>
+<p>Bring a friend, serve with your family, or come on your own and meet the team. <strong>Find an activity you’d love to be part of!</strong></p>
+</div>
+<div class="hero-actions">
+<a class="btn" href="#activity-directory">Find an activity ↓</a>
+<a class="btn secondary" href="#all-in-huddle">Join the All-In Huddle</a>
+<a class="text-link" href="#faqs">Check the FAQs</a>
+</div>
+</div>
+</section>
+
+<section class="recap-panel shell-inner">
+<div><div class="eyebrow">LOOK BACK</div><h2>See Serve Sunday in action.</h2><p class="sub">Last year, 1,617 volunteers served across Metro Manila — including 451 first-time volunteers. A glimpse of what happens when we come together to serve our communities.</p></div>
+<div class="video-placeholder"><div class="play">▶</div><span>INSERT LAST YEAR’S SERVE SUNDAY RECAP VIDEO</span></div>
+</section>
+<section class="partner-stories" id="past-serve-sundays">
+<div class="stories-intro">
+<div class="eyebrow">SERVE SUNDAY IN ACTION</div>
+<h2>Love looks like showing up.</h2>
+<p>Take a glimpse at the moments, people, and community partnerships that make serving meaningful.</p>
+<span class="approval-note">Photo and story tiles are illustrative placeholders. Replace with approved Serve Sunday photos and partner stories before publishing.</span>
+</div>
+<div class="story-collage">
+<figure class="story-photo photo-large">
+<img alt="Volunteers working together in a community" loading="lazy" src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/>
+<figcaption><span>COMMUNITY</span><strong>Small acts. Shared hope.</strong><p>[Insert approved partner story about community care.]</p></figcaption>
+</figure>
+<figure class="story-photo photo-tall">
+<img alt="People gathering and serving together" loading="lazy" src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&amp;fit=crop&amp;w=900&amp;q=85"/>
+<figcaption><span>TOGETHER</span><strong>There is room for everyone.</strong><p>[Insert approved volunteer or team story.]</p></figcaption>
+</figure>
+<figure class="story-photo">
+<img alt="Community outreach and care" loading="lazy" src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&amp;fit=crop&amp;w=900&amp;q=85"/>
+<figcaption><span>CARE</span><strong>Showing up with compassion.</strong><p>[Insert approved community partner highlight.]</p></figcaption>
+</figure>
+<figure class="story-photo photo-wide">
+<img alt="Volunteers preparing supplies for outreach" loading="lazy" src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/>
+<figcaption><span>PREPARATION</span><strong>Every helping hand matters.</strong><p>[Insert approved prep team / distribution story.]</p></figcaption>
+</figure>
+</div>
+</section>
+
+<main class="panel" id="activity-directory">
+<div class="directory-heading">
+<div class="eyebrow">YOUR SERVE SUNDAY JOURNEY</div>
+<h2>Where would you like to serve?</h2>
+<p class="sub">Explore the cluster map or filter the directory to find a partner organization, activity, and schedule that fits you.</p>
+</div>
+<section class="cluster-map-panel" id="clusterMapPanel">
+<div class="map-heading">
+<div><div class="eyebrow">EXPLORE METRO MANILA</div><h2>Choose a cluster</h2><p class="sub">Explore the Metro Manila cluster map. Select a cluster to reveal its partner organizations, activities, and available time slots. This is a schematic map, not exact street geography.</p></div>
+<button class="btn map-all" onclick="chooseCluster('All clusters')">View all clusters</button>
+</div>
+<div class="map-layout">
+<div aria-label="Schematic Metro Manila cluster map" class="schematic-map" role="group">
+<svg aria-label="Stylized cluster map" role="img" viewbox="0 0 640 390">
+<path class="map-river" d="M30 255 C125 180 140 305 235 240 S350 135 420 210 S520 300 610 155"></path>
+<path class="map-road" d="M30 85 C150 130 190 80 310 150 S490 90 610 80 M70 350 C170 270 270 330 390 250 S520 200 610 340 M310 20 C270 110 350 190 310 370"></path>
+<path class="map-zone" d="M55 55 L190 30 L255 115 L205 185 L80 165 Z"></path>
+<path class="map-zone" d="M385 35 L570 65 L600 170 L470 205 L365 130 Z"></path>
+<path class="map-zone" d="M55 220 L205 190 L275 275 L215 355 L75 330 Z"></path>
+<path class="map-zone" d="M360 225 L500 205 L590 315 L455 360 L350 300 Z"></path>
+<path class="map-zone" d="M235 135 L365 130 L390 250 L275 275 L205 185 Z"></path>
+<g class="map-pin" onclick="chooseCluster('West')" onkeydown="if(event.key==='Enter')chooseCluster('West')" role="button" tabindex="0" transform="translate(125 105)"><circle r="24"></circle><text y="5">W</text><text class="pin-label" y="43">WEST</text></g>
+<g class="map-pin" onclick="chooseCluster('North')" onkeydown="if(event.key==='Enter')chooseCluster('North')" role="button" tabindex="0" transform="translate(465 95)"><circle r="24"></circle><text y="5">N</text><text class="pin-label" y="43">NORTH</text></g>
+<g class="map-pin" onclick="chooseCluster('East')" onkeydown="if(event.key==='Enter')chooseCluster('East')" role="button" tabindex="0" transform="translate(510 245)"><circle r="24"></circle><text y="5">E</text><text class="pin-label" y="43">EAST</text></g>
+<g class="map-pin" onclick="chooseCluster('South')" onkeydown="if(event.key==='Enter')chooseCluster('South')" role="button" tabindex="0" transform="translate(170 290)"><circle r="24"></circle><text y="5">S</text><text class="pin-label" y="43">SOUTH</text></g>
+<g class="map-pin central-pin" onclick="chooseCluster('Central Schools')" onkeydown="if(event.key==='Enter')chooseCluster('Central Schools')" role="button" tabindex="0" transform="translate(300 185)"><circle r="22"></circle><text y="5">CS</text><text class="pin-label" y="42">CENTRAL SCHOOLS</text></g>
+<g class="map-pin central-pin" onclick="chooseCluster('Central Communities')" onkeydown="if(event.key==='Enter')chooseCluster('Central Communities')" role="button" tabindex="0" transform="translate(355 245)"><circle r="22"></circle><text y="5">CC</text><text class="pin-label" y="42">CENTRAL COMMUNITIES</text></g>
+</svg>
+</div>
+<aside class="map-side">
+<h3>Serving clusters</h3>
+<p>Each cluster includes partner organizations and one or more activity times.</p>
+<div class="cluster-list">
+<button onclick="chooseCluster('East')"><span class="cluster-dot"></span>East <small>Partner locations</small><b>→</b></button>
+<button onclick="chooseCluster('West')"><span class="cluster-dot orange"></span>West <small>Partner locations</small><b>→</b></button>
+<button onclick="chooseCluster('South')"><span class="cluster-dot black"></span>South <small>Partner locations</small><b>→</b></button>
+<button onclick="chooseCluster('North')"><span class="cluster-dot cream"></span>North <small>Partner locations</small><b>→</b></button>
+<button onclick="chooseCluster('Central Schools')"><span class="cluster-dot orange"></span>Central Schools <small>School partners</small><b>→</b></button>
+<button onclick="chooseCluster('Central Communities')"><span class="cluster-dot"></span>Central Communities <small>Community partners</small><b>→</b></button>
+</div>
+</aside>
+</div>
+</section>
+<div id="sundayFilters">
+<div class="results-head"><h3>Explore Sunday activities</h3><span class="count" id="sundayCount"></span></div>
+<div class="toolbar">
+<div class="field"><label for="searchSunday">Search opportunities</label><input id="searchSunday" placeholder="Organization or activity"/></div>
+<div class="field"><label for="cluster">Cluster</label><select id="cluster"><option>All clusters</option><option>East</option><option>West</option><option>South</option><option>North</option><option>Central Schools</option><option>Central Communities</option></select></div>
+<div class="field"><label for="period">Availability</label><select id="period"><option>All times</option><option>Morning</option><option>Afternoon</option></select></div>
+</div>
+<div class="field"><label for="category">Activity type</label><select id="category">
+<option>All activities</option><option>Children</option><option>Youth</option><option>Medical</option><option>Elderly</option><option>Environment</option><option>Community</option><option>Sports</option><option>Livelihood</option>
+</select></div>
+</div>
+<div class="hidden" id="opportunityResults">
+<div class="results-head"><h3 id="listTitle">Available activities</h3><span class="count">Select an opportunity to see the details</span></div>
+<div class="cards" id="cards"></div>
+</div>
+</main>
+<section class="panel hidden" id="details">
+<button class="btn ghost" id="backToBrowse">← Back to opportunities</button>
+<div id="detailContent"></div>
+</section>
+<section class="panel info-panel" id="all-in-huddle">
+<div class="eyebrow">GET READY TO SERVE</div>
+<h2>Join the All-In Huddle</h2>
+<p class="sub">Come together with the Serve Sunday community, hear the heart behind the day, and get the information you need before serving.</p>
+<a class="btn" href="#faqs">Learn more about serving</a>
+<p class="small-note">Huddle date, venue, and details will be announced here and through Favor Church channels.</p>
+</section>
+<section class="panel info-panel" id="faqs"><div class="eyebrow">NEED TO KNOW</div><h2>Frequently asked questions</h2><details><summary>Who can join? Can I invite a friend?</summary><p>Yes! Invite your friends, family, or officemates. If you’re new to Favor or serving with us for the first time, we’d love to have you. Check the age, Favor DNA, and other requirements on the activity you choose.</p></details><details><summary>Do I need to complete Favor DNA before I sign up?</summary><p>Some activities require you to complete Favor DNA before serving. Check the label on each activity card. If you’re still getting started, choose an activity marked “Favor DNA not required.”</p></details><details><summary>Can we sign up as a family or group?</summary><p>Yes! Choose an activity that works for everyone, then select “As a family / group” when you sign up. Everyone in your group will be registered for the same activity and time slot, subject to available spots. If you’re bringing kids, look for the family-friendly label and check the age guidelines.</p></details><details><summary>Can I serve if I’m under 18?</summary><p>Check the age guidelines for the activity you’re interested in. If you’ll be serving without a parent or legal guardian, email <a href="mailto:servesunday@favor.church">servesunday@favor.church</a> before registering so we can help you with the consent requirements.</p></details><details><summary>How do I find an activity that works for me?</summary><p>Browse by area, then check what volunteers will be doing, how physically demanding the activity is, and whether the site offers accessibility support or FSL interpretation. If you have a question about a specific activity, email us at <a href="mailto:servesunday@favor.church">servesunday@favor.church</a>.</p></details><details><summary>Does it cost anything to join?</summary><p>Serve Sunday is free to join.</p></details><details><summary>What time should I be there?</summary><p>Check the time slot on your activity card. Your confirmation details and location group chat will tell you where to meet and what time to arrive.</p></details><details><summary>What happens after I sign up?</summary><p>Look out for a confirmation email with your activity details and group chat instructions. If it hasn’t come through, check your spam folder.</p></details><details><summary>Can I switch activities or cancel?</summary><p>If your plans change, please email <a href="mailto:servesunday@favor.church">servesunday@favor.church</a> as soon as you can. We plan each team around what our partners need and the number of volunteers each site can take.</p></details><details><summary>What should I wear and bring?</summary><p>Wear comfortable clothes and shoes you can move in. Bring a water bottle, pack light, and check your location group chat for anything specific to your activity, including what to wear or whether to bring baon.</p></details><details><summary>How do I get to my location?</summary><p>Check your confirmation details for the venue, meeting point, and any travel instructions. If you’re choosing between activities, pick a location you can easily get to.</p></details><details><summary>Will there be a briefing or training?</summary><p>Join the All-In Huddle for churchwide reminders. Your location team will share any activity-specific briefing, training, or onboarding details.</p></details><details><summary>What if it rains or the plans change?</summary><p>Keep an eye on your location group chat and email for updates about the schedule or meeting point.</p></details><details><summary>Can I bring a pet?</summary><p>Please arrange for your pets to stay home, as each site has its own space and partner requirements.</p></details><details><summary>Can I suggest a partner or support Serve Sunday?</summary><p>For community partnership suggestions, email <a href="mailto:servesunday@favor.church">servesunday@favor.church</a>. If you’d like to give financially or support with supplies, reach out to <a href="mailto:finance@favor.church">finance@favor.church</a>.</p></details><p class="faq-contact">Still have a question? Email <a href="mailto:servesunday@favor.church">servesunday@favor.church</a>. We’d love to help!</p></section>
+<div class="footer">Serve Sunday 2027 · Favor Church Manila · Sunday, February 28, 2027<br/>Activity details are shared by each location team after sign-up. Location photos are from each partner’s public listings; cluster tiles mark locations whose photos are still being collected.</div>
+</div>
+<script>
+/* =====================================================================
+   Serve Sunday 2027 — page data
+   Source: Serve Sunday masterfile (Google Sheet), extracted read-only.
+   Update this object to refresh the page — everything renders from here.
+   Each entry may carry a photo: URL. Leave photo:"" to show the cluster tile.
+   ===================================================================== */
+const SIGNUP_URL = "https://servesunday.favor.church";
+
+const sunday = [
+{id:"n1",cluster:"North",org:"Create the Change — Caloocan",activity:"Medical Mission",time:"Morning schedule",period:"Morning",photo:"",desc:"Support registration, crowd flow and care alongside medical professionals at a community medical mission.",type:"Medical"},
+{id:"n2",cluster:"North",org:"Child Haus",activity:"Kids Program",time:"Morning schedule",period:"Morning",photo:"",desc:"Run games, stories and classroom activities with children staying at Child Haus — facilitators, buddies and registration helpers welcome.",type:"Children"},
+{id:"n3",cluster:"North",org:"Barangay San Antonio Clean-Up",activity:"Community Clean-Up Drive",time:"Morning schedule",period:"Morning",photo:"",desc:"Six volunteer stations sweep, collect and beautify the puroks of Barangay San Antonio — from Talipapa Aklanon to West Riverside Del Pilar.",type:"Environment"},
+{id:"s1",cluster:"South",org:"House of Somang Elderly Care",activity:"Program for the Elderly",time:"Morning schedule",period:"Morning",photo:"",desc:"Spend the morning with the lolos and lolas — lead activities, join conversations, and help serve snacks and giveaways.",type:"Elderly"},
+{id:"s2",cluster:"South",org:"San Pedro Calungsod Parish",activity:"Parish Community Outreach",time:"Morning schedule",period:"Morning",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/1357San_Pedro_Calungsod_06.jpg/1280px-1357San_Pedro_Calungsod_06.jpg",desc:"Serve alongside the parish team in their community program — distribution, logistics and hospitality.",type:"Community"},
+{id:"s3",cluster:"South",org:"Aral Pinoy",activity:"Kids Program (8:00 AM – 12:00 NN)",time:"8:00 AM – 12:00 NN",period:"Morning",photo:"",desc:"Lead learning activities with children, help organize check-in and coordinate volunteers in a limited-space venue.",type:"Children"},
+{id:"s4",cluster:"South",org:"Aral Pinoy",activity:"Kids Program (1:00 PM – 4:00 PM)",time:"1:00 PM – 4:00 PM",period:"Afternoon",photo:"",desc:"Afternoon session: lead learning activities with children and help with check-in and volunteer coordination.",type:"Children"},
+{id:"e1",cluster:"East",org:"Rizal High School",activity:"Clean-Up Drive",time:"Morning schedule",period:"Morning",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Rizal_High_School_Pasig_City8.jpg/1280px-Rizal_High_School_Pasig_City8.jpg",desc:"Campus-wide clean-up: sweeping, sorting and beautifying teams working with the school community.",type:"Environment"},
+{id:"e2",cluster:"East",org:"Vineyard of His Grace Ministries",activity:"Sports Clinic · Talent Workshop · Leadership Training",time:"Morning schedule",period:"Morning",photo:"",desc:"Coach sports drills, run talent stations and help facilitate leadership sessions for hundreds of youth.",type:"Sports"},
+{id:"e3",cluster:"East",org:"Vineyard of His Grace Ministries",activity:"Afternoon Program",time:"Afternoon schedule",period:"Afternoon",photo:"",desc:"Continue the sports clinic, talent workshop and leadership training in the afternoon session.",type:"Sports"},
+{id:"e4",cluster:"East",org:"Pro-Fil Foundation",activity:"Kids Church Program",time:"Morning schedule",period:"Morning",photo:"",desc:"Facilitate games and teaching, help with worship actions, support safe check-in and connect with children after the program.",type:"Children"},
+{id:"e5",cluster:"East",org:"Pangarap Ville",activity:"Kids Church Program (Morning)",time:"Morning schedule",period:"Morning",photo:"",desc:"Engage children with games, classroom activities and one-on-one encouragement in the morning session.",type:"Children"},
+{id:"e6",cluster:"East",org:"Pangarap Ville",activity:"Kids Church Program (Afternoon)",time:"Afternoon schedule",period:"Afternoon",photo:"",desc:"Engage children with games, classroom activities and one-on-one encouragement in the afternoon session.",type:"Children"},
+{id:"e7",cluster:"East",org:"Voice of the Free",activity:"Sports & Play-Based Community Engagement",time:"Morning schedule",period:"Morning",photo:"https://voiceofthefree.org.ph/images/2023/10/08/freedom-digest-fighting-the-game-of-life-img_thumbnail.jpg",desc:"Facilitate play-based activities and community engagement sessions with the Voice of the Free community.",type:"Community"},
+{id:"e8",cluster:"East",org:"K-GAT (Kababaihan Dumagat ng Sierra Madre)",activity:"Livelihood Training",time:"Morning schedule",period:"Morning",photo:"",desc:"A compact, high-impact team: support trainers and stand with the Dumagat women’s association during livelihood training.",type:"Livelihood"},
+{id:"e9",cluster:"East",org:"Create the Change — Rodriguez",activity:"Medical Mission",time:"Morning schedule",period:"Morning",photo:"",desc:"Support registration, triage flow, crowd management and post-checkup care under the direction of medical professionals.",type:"Medical"},
+{id:"e10",cluster:"East",org:"Redemptio Christian School",activity:"Basketball Camp",time:"Morning schedule",period:"Morning",photo:"",desc:"Coach drills, run stations, referee games and cheer on the students of Redemptio Christian School.",type:"Sports"},
+{id:"e11",cluster:"East",org:"One Cainta Sunset Retreat",activity:"Elderly Outreach Program",time:"Morning schedule",period:"Morning",photo:"",desc:"Join elderly participants for community activities, help distribute resources and make time for meaningful conversations.",type:"Elderly"},
+{id:"w1",cluster:"West",org:"Vision Help International Care Foundation",activity:"Kids Program",time:"Morning schedule",period:"Morning",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Tondo_Church%2C_Manila%2C_Philippines.jpg/1280px-Tondo_Church%2C_Manila%2C_Philippines.jpg",desc:"Morning session: games and classroom fun with kids at the Vision Help learning center in Tondo.",type:"Children"},
+{id:"w2",cluster:"West",org:"Vision Help International Care Foundation",activity:"Youth & Young Adults Hangout",time:"Afternoon schedule",period:"Afternoon",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Antipolo_Street_Tondo%2C_Manila_06.jpg/1280px-Antipolo_Street_Tondo%2C_Manila_06.jpg",desc:"Afternoon session: hang out with youth and young adults — small groups, activities and conversations.",type:"Youth"},
+{id:"w3",cluster:"West",org:"Young Focus for Education & Development",activity:"Kids Program",time:"Morning schedule",period:"Morning",photo:"https://youngfocus.org/Resources/charcoal-kid.jpg",desc:"Morning session: engage children with games and classroom activities in the Young Focus program.",type:"Children"},
+{id:"w4",cluster:"West",org:"Young Focus for Education & Development",activity:"Medical & Dental Mission",time:"Afternoon schedule",period:"Afternoon",photo:"https://youngfocus.org/Resources/squatter-areaa.jpg",desc:"Afternoon session: support the medical and dental mission — registration, flow and post-checkup care.",type:"Medical"},
+{id:"w5",cluster:"West",org:"Barangay Pasadena Youth Program",activity:"Youth Mental Health Program",time:"Morning schedule",period:"Morning",photo:"",desc:"Hang out with the youth of San Juan — facilitate small groups and activities around mental wellness and community.",type:"Youth"},
+{id:"w6",cluster:"West",org:"Barangay Pasadena Youth Program",activity:"Youth Mental Health Program (Afternoon)",time:"Afternoon schedule",period:"Afternoon",photo:"",desc:"Afternoon session of the youth mental health program — small groups, activities and conversations.",type:"Youth"},
+{id:"w7",cluster:"West",org:"SK West Crame",activity:"Community Clinic",time:"Morning schedule",period:"Morning",photo:"",desc:"Morning session: community clinic support — registration, crowd flow and care alongside health professionals.",type:"Medical"},
+{id:"w8",cluster:"West",org:"SK West Crame",activity:"Kids Program",time:"Afternoon schedule",period:"Afternoon",photo:"",desc:"Afternoon session: kids program facilitation with the Sangguniang Kabataan of West Crame.",type:"Children"},
+{id:"cs1",cluster:"Central Schools",org:"Eulogio Rodriguez Integrated School",activity:"Youth Program",time:"Morning schedule",period:"Morning",photo:"",desc:"Morning session: youth program sessions with students — games, mentoring and encouragement.",type:"Youth"},
+{id:"cs2",cluster:"Central Schools",org:"Eulogio Rodriguez Integrated School",activity:"Clean-Up Drive",time:"Afternoon schedule",period:"Afternoon",photo:"",desc:"Afternoon session: campus clean-up — sweeping, repainting and beautifying teams.",type:"Environment"},
+{id:"cs3",cluster:"Central Schools",org:"Mandaluyong High School",activity:"Clean-Up Drive",time:"Morning schedule",period:"Morning",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Mandaluyong_High_School%2C_Dec_2023.jpg/1280px-Mandaluyong_High_School%2C_Dec_2023.jpg",desc:"Campus clean-up and beautification: sweeping, mopping, painting and garden teams working with the school.",type:"Environment"},
+{id:"cs4",cluster:"Central Schools",org:"Highway Hills Integrated School",activity:"Clean-Up Drive",time:"Morning schedule",period:"Morning",photo:"",desc:"Deep-clean and beautify the campus — brooms, mops, paint and gardening gloves provided by the cluster team.",type:"Environment"},
+{id:"cc1",cluster:"Central Communities",org:"Correctional Institution for Women",activity:"Feeding Program & Community Engagement",time:"Morning schedule",period:"Morning",photo:"",desc:"Help prepare and serve meals and join table conversations — a sensitive, high-trust outreach with a small team.",type:"Community"},
+{id:"cc2",cluster:"Central Communities",org:"Gawad Kalinga",activity:"Kids Program (Morning)",time:"Morning schedule",period:"Morning",photo:"",desc:"Morning session: run the kids program with the GK community — games, stories, snacks and encouragement.",type:"Children"},
+{id:"cc3",cluster:"Central Communities",org:"Gawad Kalinga",activity:"Kids Program (Afternoon)",time:"Afternoon schedule",period:"Afternoon",photo:"",desc:"Afternoon session: run the kids program with the GK community — games, stories, snacks and encouragement.",type:"Children"}
+];
+
+const CLUSTERS=["East","West","South","North","Central Schools","Central Communities"];
+const PIN={"East":"E","West":"W","South":"S","North":"N","Central Schools":"CS","Central Communities":"CC"};
+let selected=null;
+const $=id=>document.getElementById(id);
+const ESC_MAP={"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"};
+function esc(s){return String(s??"").replace(/[&<>"‘]/g,function(c){return ESC_MAP[c]||c;});}
+function show(id){["browse","details"].forEach(x=>$(x).classList.toggle("hidden",x!==id));if(id==="browse")window.scrollTo({top:$("#activity-directory").offsetTop-20,behavior:"smooth"});else window.scrollTo({top:0,behavior:"smooth"});}
+function getCurrent(){return sunday.find(x=>x.id===selected);}
+function chooseCluster(c){
+ $("cluster").value=c;
+ $("opportunityResults").classList.remove("hidden");
+ $("listTitle").textContent=c==="All clusters"?"Available activities across Metro Manila":c+" cluster opportunities";
+ render();
+ $("opportunityResults").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function render(){
+ const q=$("searchSunday").value.toLowerCase(),c=$("cluster").value,t=$("period").value,k=$("category").value;
+ const list=sunday.filter(x=>(c==="All clusters"||x.cluster===c)&&(t==="All times"||x.period===t)&&(k==="All activities"||x.type===k)&&(!q||(x.org+" "+x.activity+" "+x.cluster).toLowerCase().includes(q)));
+ $("sundayCount").textContent=list.length+" opportunities";
+ $("cards").innerHTML=list.length?list.map(x=>`
+ <article class="opportunity">
+  <div class="partner-photo">${x.photo?`<img loading="lazy" src="${esc(x.photo)}" alt="Photo of ${esc(x.org)}">`:`<div class="photo-mono">${esc(PIN[x.cluster]||"")}</div>`}</div>
+  <div><span class="tag">${esc(x.cluster)}</span></div>
+  <h3>${esc(x.org)}</h3>
+  <div class="org">Activity: ${esc(x.activity)}</div>
+  <div class="description">${esc(x.desc)}</div>
+  <div class="meta"><span>◷ ${esc(x.time)}</span><span>${esc(x.period)}</span></div>
+  <button class="btn full" data-open="${x.id}">View activity details →</button>
+ </article>`).join(""):'<div class="empty" style="grid-column:1/-1">No matching activities. Try changing your filters.</div>';
+}
+function row(a,b){return `<div class="detailrow"><span>${esc(a)}</span><strong>${esc(b)}</strong></div>`}
+function openDetails(id){
+ selected=id;const x=getCurrent();
+ $("detailContent").innerHTML=`
+ <span class="tag">SERVE ON SUNDAY · ${esc(x.cluster).toUpperCase()}</span>
+ <h2 style="margin-top:13px">${esc(x.org)}</h2>
+ <p class="sub">Activity: ${esc(x.activity)}</p>
+ <div class="detail-photo">${x.photo?`<img src="${esc(x.photo)}" alt="Photo of ${esc(x.org)}">`:`<div class="photo-mono tall">${esc(PIN[x.cluster]||"")}</div>`}</div>
+ <div class="detailbox">${row("Cluster",x.cluster)}${row("Activity type",x.type)}${row("Availability",x.period)}${row("Schedule",x.time)}</div>
+ <h3>About this activity</h3><p class="sub">${esc(x.desc)}</p>
+ <h3>Ready to serve?</h3><p class="sub">Sign-up happens on the official Serve Sunday registration site. After you register, your location team will confirm your exact call time, meeting point and role.</p>
+ <a class="btn full" href="${SIGNUP_URL}" target="_blank" rel="noopener">Sign up on servesunday.favor.church →</a>
+ <div class="notice">Times shown are the recorded activity schedules; final call times are shared by each location team after sign-up.</div>`;
+ show("details");
+}
+$("cards").addEventListener("click",function(e){const b=e.target.closest("[data-open]");if(b)openDetails(b.getAttribute("data-open"));});
+$("backToBrowse").onclick=()=>show("browse");
+["searchSunday","cluster","period","category"].forEach(id=>$(id).addEventListener(id.startsWith("search")?"input":"change",render));
+chooseCluster("All clusters");
+</script>
+</body>
+</html>
