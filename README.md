@@ -23,6 +23,5 @@ python3 -m http.server 8000
 
 ## Placeholders to replace before launch
 
-1. **Hero artwork** — the full-screen hero is a typographic placeholder; swap in the approved Serve Sunday 2027 campaign art (marked with a TODO comment in `index.html`).
-2. **Recap video** — the black "LOOK BACK" panel holds a slot for last year's recap video.
-3. **Story tiles** — the "Love looks like showing up" collage still uses stock photos; replace with approved Serve Sunday photos and partner stories.
+1. **Recap video** — the black "LOOK BACK" panel holds a slot for last year's recap video.
+2. **Story tiles** — the "Love looks like showing up" collage still uses stock photos; replace with approved Serve Sunday photos and partner stories.
